@@ -52,6 +52,17 @@ class TicketCreate(BaseModel):
     priority: str = "Medium"
 
 
+@app.get("/")
+def root():
+    return {
+        "service": "TicketRouter API",
+        "status": "running",
+        "model_loaded": hasattr(app.state, "predictor"),
+        "health": "/health",
+        "docs": "/docs",
+    }
+
+
 @app.get("/health")
 def health():
     return {
