@@ -2,7 +2,8 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
-  timeout: 15000,
+  // Allow Render's free web service time to wake up after inactivity.
+  timeout: 120000,
   headers: {
     "Content-Type": "application/json",
   },
